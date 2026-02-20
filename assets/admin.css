@@ -1,0 +1,470 @@
+/* ════════════════════════════════════════════════════════
+   Media URL Grabber — Admin Styles
+   ════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+/* ─── CSS Variables ─────────────────────────────────── */
+:root {
+    --mug-bg:        #0e0e10;
+    --mug-surface:   #17171a;
+    --mug-border:    #2a2a2f;
+    --mug-border2:   #333338;
+    --mug-text:      #e8e8ec;
+    --mug-muted:     #6b6b78;
+    --mug-accent:    #00e5a0;
+    --mug-accent2:   #00b880;
+    --mug-danger:    #ff5c5c;
+    --mug-radius:    10px;
+    --mug-mono:      'IBM Plex Mono', 'Courier New', monospace;
+    --mug-sans:      'IBM Plex Sans', -apple-system, sans-serif;
+    --mug-shadow:    0 -4px 40px rgba(0, 0, 0, .55), 0 -1px 0 rgba(0, 229, 160, .08);
+    --mug-h:         360px;
+    --mug-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ─── Toolbar button (injected into WP media toolbar) ── */
+.mug-toolbar-btn {
+    display:      inline-flex !important;
+    align-items:  center !important;
+    gap:          4px !important;
+    font-family:  var(--mug-sans) !important;
+    font-size:    13px !important;
+    height:       28px !important;
+    line-height:  1 !important;
+    padding:      0 10px !important;
+    box-sizing:   border-box !important;
+    vertical-align: middle !important;
+}
+.mug-toolbar-btn svg {
+    width:       13px !important;
+    height:      13px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ─── Panel ──────────────────────────────────────────── */
+#mug-panel {
+    position:   fixed;
+    bottom:     0;
+    left:       0;
+    right:      0;
+    z-index:    99998;
+    height:     var(--mug-h);
+    background: var(--mug-bg);
+    border-top: 1px solid var(--mug-border);
+    box-shadow: var(--mug-shadow);
+    display:    flex;
+    flex-direction: column;
+    transform:  translateY(100%);
+    transition: transform var(--mug-transition);
+    font-family: var(--mug-sans);
+    /* Ensure the panel sits above WP admin bar */
+    margin-left: 0 !important;
+}
+
+/* When WordPress admin menu is open */
+.wp-admin.auto-fold #mug-panel,
+.wp-admin #mug-panel {
+    left: 0;
+}
+
+#mug-panel.mug-open {
+    transform: translateY(0);
+}
+
+/* ─── Drag handle ────────────────────────────────────── */
+.mug-handle {
+    display:         flex;
+    justify-content: center;
+    align-items:     center;
+    height:          20px;
+    cursor:          ns-resize;
+    flex-shrink:     0;
+    border-bottom:   1px solid var(--mug-border);
+}
+.mug-handle-icon {
+    width:          36px;
+    height:         4px;
+    background:     var(--mug-border2);
+    border-radius:  2px;
+    transition:     background 0.2s;
+}
+.mug-handle:hover .mug-handle-icon { background: var(--mug-muted); }
+
+/* ─── Header ─────────────────────────────────────────── */
+.mug-header {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    padding:         0 20px;
+    height:          52px;
+    border-bottom:   1px solid var(--mug-border);
+    flex-shrink:     0;
+    background:      var(--mug-surface);
+}
+
+.mug-title-group {
+    display:     flex;
+    align-items: center;
+    gap:         10px;
+}
+.mug-logo {
+    width:  20px;
+    height: 20px;
+    color:  var(--mug-accent);
+}
+.mug-title {
+    font-family: var(--mug-sans);
+    font-size:   15px;
+    font-weight: 600;
+    color:       var(--mug-text);
+    letter-spacing: -.01em;
+}
+
+.mug-header-actions {
+    display:     flex;
+    align-items: center;
+    gap:         8px;
+}
+
+.mug-count-badge {
+    font-family:     var(--mug-mono);
+    font-size:       11px;
+    font-weight:     500;
+    color:           var(--mug-accent);
+    background:      rgba(0, 229, 160, .1);
+    border:          1px solid rgba(0, 229, 160, .2);
+    border-radius:   20px;
+    padding:         3px 10px;
+    letter-spacing:  .02em;
+}
+
+.mug-action-btn {
+    padding:       6px 14px;
+    background:    transparent;
+    color:         var(--mug-muted);
+    border:        1px solid var(--mug-border2);
+    border-radius: 6px;
+    font-family:   var(--mug-sans);
+    font-size:     12px;
+    font-weight:   500;
+    cursor:        pointer;
+    transition:    all 0.18s;
+    white-space:   nowrap;
+}
+.mug-action-btn:hover {
+    color:         var(--mug-text);
+    border-color:  var(--mug-muted);
+    background:    rgba(255,255,255,.04);
+}
+.mug-action-btn.mug-copied {
+    color:        var(--mug-accent);
+    border-color: rgba(0, 229, 160, .4);
+    background:   rgba(0, 229, 160, .07);
+}
+
+.mug-close-btn {
+    width:         30px;
+    height:        30px;
+    display:       flex;
+    align-items:   center;
+    justify-content: center;
+    background:    transparent;
+    border:        none;
+    color:         var(--mug-muted);
+    font-size:     16px;
+    cursor:        pointer;
+    border-radius: 6px;
+    transition:    all 0.18s;
+    line-height:   1;
+    padding:       0;
+}
+.mug-close-btn:hover {
+    color:      var(--mug-danger);
+    background: rgba(255, 92, 92, .1);
+}
+
+/* ─── List ───────────────────────────────────────────── */
+.mug-list {
+    flex:       1;
+    overflow-y: auto;
+    padding:    12px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mug-border2) transparent;
+}
+.mug-list::-webkit-scrollbar        { width: 6px; }
+.mug-list::-webkit-scrollbar-track  { background: transparent; }
+.mug-list::-webkit-scrollbar-thumb  { background: var(--mug-border2); border-radius: 3px; }
+
+/* Empty state */
+.mug-empty {
+    display:         flex;
+    flex-direction:  column;
+    align-items:     center;
+    justify-content: center;
+    height:          100%;
+    min-height:      140px;
+    gap:             12px;
+    color:           var(--mug-muted);
+    font-size:       13px;
+}
+.mug-empty svg {
+    width:   40px;
+    height:  40px;
+    opacity: .3;
+}
+.mug-empty p { margin: 0; }
+
+/* ─── Item ───────────────────────────────────────────── */
+.mug-item {
+    display:       flex;
+    align-items:   flex-start;
+    gap:           14px;
+    padding:       12px 14px;
+    background:    var(--mug-surface);
+    border:        1px solid var(--mug-border);
+    border-radius: var(--mug-radius);
+    margin-bottom: 8px;
+    transition:    border-color 0.18s;
+}
+.mug-item:hover { border-color: var(--mug-border2); }
+.mug-item:last-child { margin-bottom: 0; }
+
+/* Thumbnail */
+.mug-thumb {
+    width:         52px;
+    height:        52px;
+    object-fit:    cover;
+    border-radius: 6px;
+    flex-shrink:   0;
+    border:        1px solid var(--mug-border);
+    display:       block;
+}
+.mug-thumb-icon {
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    background:      rgba(255,255,255,.04);
+}
+.mug-thumb-icon span {
+    font-family: var(--mug-mono);
+    font-size:   9px;
+    color:       var(--mug-muted);
+    letter-spacing: .05em;
+}
+
+/* Body */
+.mug-item-body {
+    flex:     1;
+    min-width: 0;
+}
+.mug-item-name {
+    font-family:   var(--mug-sans);
+    font-size:     12px;
+    font-weight:   500;
+    color:         var(--mug-muted);
+    margin-bottom: 4px;
+    white-space:   nowrap;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+}
+
+/* URL row */
+.mug-url-row {
+    display:     flex;
+    align-items: center;
+    gap:         8px;
+    margin-top:  5px;
+}
+.mug-url-row:first-of-type { margin-top: 0; }
+
+/* Size tag label inside URL row */
+.mug-size-tag {
+    flex-shrink:   0;
+    font-family:   var(--mug-mono);
+    font-size:     10px;
+    font-weight:   500;
+    color:         var(--mug-accent);
+    background:    rgba(0, 229, 160, .08);
+    border:        1px solid rgba(0, 229, 160, .18);
+    border-radius: 4px;
+    padding:       2px 7px;
+    min-width:     52px;
+    text-align:    center;
+    letter-spacing: .03em;
+    white-space:   nowrap;
+}
+
+/* Hidden URL row */
+.mug-row-hidden { display: none !important; }
+
+.mug-url-text {
+    flex:          1;
+    font-family:   var(--mug-mono);
+    font-size:     12px;
+    color:         var(--mug-text);
+    background:    rgba(255,255,255,.04);
+    border:        1px solid var(--mug-border);
+    border-radius: 6px;
+    padding:       6px 10px;
+    white-space:   nowrap;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+    display:       block;
+    cursor:        text;
+    user-select:   all;
+    min-width:     0;
+    transition:    border-color 0.18s, background 0.18s;
+}
+.mug-url-text:hover {
+    border-color: var(--mug-muted);
+    background:   rgba(255,255,255,.07);
+}
+
+/* Copy button (per item) */
+.mug-copy-btn {
+    flex-shrink:   0;
+    padding:       6px 13px;
+    background:    rgba(0, 229, 160, .08);
+    color:         var(--mug-accent);
+    border:        1px solid rgba(0, 229, 160, .2);
+    border-radius: 6px;
+    font-family:   var(--mug-mono);
+    font-size:     11px;
+    font-weight:   500;
+    cursor:        pointer;
+    transition:    all 0.18s;
+    white-space:   nowrap;
+    letter-spacing: .02em;
+}
+.mug-copy-btn:hover {
+    background:  rgba(0, 229, 160, .16);
+    border-color: var(--mug-accent);
+}
+.mug-copy-btn.mug-copied {
+    background:  rgba(0, 229, 160, .2);
+    border-color: var(--mug-accent);
+    color:        var(--mug-accent);
+}
+
+/* ─── Global chip bar ────────────────────────────────── */
+.mug-global-bar {
+    display:       flex;
+    align-items:   center;
+    gap:           10px;
+    padding:       10px 14px;
+    margin-bottom: 10px;
+    background:    var(--mug-surface);
+    border:        1px solid var(--mug-border);
+    border-radius: var(--mug-radius);
+    flex-wrap:     wrap;
+}
+.mug-global-label {
+    font-family:  var(--mug-mono);
+    font-size:    10px;
+    font-weight:  500;
+    color:        var(--mug-muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space:  nowrap;
+    flex-shrink:  0;
+}
+.mug-global-bar .mug-size-chips {
+    margin: 0;
+}
+/* Partial state — some items have this size active */
+.mug-global-chip.mug-chip-partial {
+    color:        var(--mug-accent);
+    background:   rgba(0, 229, 160, .07);
+    border-color: rgba(0, 229, 160, .3);
+    box-shadow:   none;
+}
+
+/* ─── Size chips ─────────────────────────────────────── */
+.mug-size-chips {
+    display:    flex;
+    flex-wrap:  wrap;
+    gap:        5px;
+    margin:     8px 0 6px;
+}
+
+.mug-size-chip {
+    display:        inline-flex;
+    align-items:    center;
+    gap:            4px;
+    padding:        4px 10px;
+    background:     transparent;
+    color:          var(--mug-muted);
+    border:         1px solid var(--mug-border2);
+    border-radius:  20px;
+    font-family:    var(--mug-mono);
+    font-size:      11px;
+    font-weight:    500;
+    cursor:         pointer;
+    transition:     all 0.15s ease;
+    white-space:    nowrap;
+    letter-spacing: .02em;
+    line-height:    1;
+}
+.mug-size-chip:hover {
+    color:        var(--mug-text);
+    border-color: var(--mug-muted);
+    background:   rgba(255,255,255,.04);
+}
+.mug-size-chip.mug-chip-active {
+    color:        #0a0a0c;
+    background:   var(--mug-accent);
+    border-color: var(--mug-accent);
+    box-shadow:   0 0 8px rgba(0, 229, 160, .3);
+}
+.mug-size-chip.mug-chip-active:hover {
+    background:   var(--mug-accent2);
+    border-color: var(--mug-accent2);
+}
+.mug-chip-dim {
+    font-size:  9px;
+    opacity:    0.65;
+    font-weight: 400;
+}
+.mug-size-chip.mug-chip-active .mug-chip-dim {
+    opacity: 0.55;
+}
+
+/* ─── Size URL rows ──────────────────────────────────── */
+.mug-size-url-rows {
+    display:    flex;
+    flex-direction: column;
+    gap:        4px;
+}
+.mug-size-url-row .mug-url-text {
+    font-size: 11px;
+}
+.mug-size-url-row .mug-copy-btn {
+    font-size: 10px;
+    padding:   4px 10px;
+}
+.mug-dim { opacity: .6; }
+
+/* ─── WP Toolbar button style ────────────────────────── */
+#mug-toolbar-btn.button {
+    display:        inline-flex !important;
+    align-items:    center !important;
+    gap:            4px !important;
+    height:         28px !important;
+    line-height:    1 !important;
+    padding:        0 10px !important;
+    font-size:      13px !important;
+    vertical-align: middle !important;
+    box-sizing:     border-box !important;
+    margin-block: 10px;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 782px) {
+    #mug-panel {
+        --mug-h: 55vh;
+    }
+    .mug-action-btn span { display: none; }
+    .mug-title { font-size: 13px; }
+}
